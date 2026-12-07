@@ -13,8 +13,11 @@ schedule data the official booking site uses, highlights which offices have open
 earliest opening per office, lists bookable time slots per date, and can notify you when new slots
 appear.
 
-> **Beta download:** [v0.1.0-beta](https://github.com/ixynrs/dfa-slots-ph/releases/tag/v0.1.0-beta) -
-> `dfa-slots-ph-0.1.0-beta.apk` is the signed release build (1.8 MB); `-debug.apk` is the larger diagnostic build.
+> **Beta download:** **[dfa-slots-ph-0.1.0-beta.apk](https://github.com/ixynrs/dfa-slots-ph/releases/download/v0.1.0-beta/dfa-slots-ph-0.1.0-beta.apk)** -
+> the signed release build (1.9 MB). Prefer the
+> [debug build](https://github.com/ixynrs/dfa-slots-ph/releases/download/v0.1.0-beta/dfa-slots-ph-0.1.0-beta-debug.apk)
+> (18.6 MB) for diagnostics; both are listed on the
+> [v0.1.0-beta release](https://github.com/ixynrs/dfa-slots-ph/releases/tag/v0.1.0-beta).
 
 <p align="center">
   <img src="docs/screenshots/01-dashboard.png" width="320" alt="DFA Slots PH dashboard showing live slot availability per office">
