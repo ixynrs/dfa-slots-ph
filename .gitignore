@@ -1,0 +1,21 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+dist/
+
+# Kotlin / Gradle / native build intermediates
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Packaged artifacts should be attached to releases, not committed
+*.apk
+*.aab
+
+# OS noise
+.DS_Store
+Thumbs.db

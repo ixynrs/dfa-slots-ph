@@ -1,0 +1,21 @@
+DFA Slots PH
+Copyright 2026 The DFA Slots PH Project Contributors
+
+This product is an unofficial client for the Department of Foreign Affairs (Philippines)
+online passport appointment system. It is not affiliated with, endorsed by, or sponsored
+by the Department of Foreign Affairs or any government agency.
+
+This product includes the following third-party open source components:
+
+  * AndroidX / Jetpack Compose (The Android Open Source Project) - Apache License 2.0
+  * Kotlin and kotlinx.coroutines (JetBrains s.r.o.) - Apache License 2.0
+  * OkHttp (Square, Inc.) - Apache License 2.0
+  * Jsoup (Jonathan Hedley) - MIT License
+  * Gradle wrapper (Gradle, Inc.) - Apache License 2.0
+
+Full license texts and copyright notices are available from each component's upstream
+repository and are included, in unmodified form, as applicable.
+
+The Apache License 2.0 under which this project is distributed covers the source code in
+this repository only. It grants no rights to the Department of Foreign Affairs' name,
+marks, website, or appointment data.

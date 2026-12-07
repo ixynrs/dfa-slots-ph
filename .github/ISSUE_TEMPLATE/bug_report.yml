@@ -1,0 +1,98 @@
+name: Bug report
+description: Report a crash, broken behavior, or incorrect slot data.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report. Please fill in as much as you can - it makes
+        the bug much easier to reproduce and fix.
+
+        **Do not report security vulnerabilities here.** See [SECURITY.md](../../SECURITY.md).
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: I am running the latest version (or latest `main`).
+          required: true
+        - label: I understand this is an unofficial project with no affiliation to the DFA.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: From the app version (`versionName`), for example 0.1.0-beta.
+      placeholder: "0.1.0-beta"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Android version and device
+      placeholder: "Android 15, Pixel 8 / Android 8.0, emulator"
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine mode
+      description: Settings in the app, or "Not sure".
+      options:
+        - Auto (default)
+        - Direct
+        - WebView
+        - Demo
+        - Not sure
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Dashboard / availability
+        - Office list / selection
+        - Time slots / office detail
+        - Notifications
+        - Settings / background refresh
+        - Unlock / Cloudflare screen
+        - Build or install
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Select ...
+        3. Tap ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include the exact error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste logcat output or drag screenshots here. Remove personal data first.
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Selected offices, network type, VPN, region, or anything else that may help.

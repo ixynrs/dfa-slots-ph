@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DFA Slots PH</string>
+    <string name="channel_slots_name">Slot Alerts</string>
+    <string name="channel_slots_desc">Notifications when passport appointment slots open at your selected DFA offices.</string>
+    <string name="noti_slots_title">DFA slots open!</string>
+</resources>
