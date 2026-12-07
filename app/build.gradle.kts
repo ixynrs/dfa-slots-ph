@@ -4,6 +4,13 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Release signing is supplied from the environment so no keystore is ever committed.
+// CI decodes it from the DFA_KEYSTORE_B64 secret; locally, export DFA_KEYSTORE_PATH,
+// DFA_KEYSTORE_PASSWORD, DFA_KEY_ALIAS and DFA_KEY_PASSWORD. Without them the release
+// variant still builds, it just stays unsigned.
+val releaseKeystoreFile = System.getenv("DFA_KEYSTORE_PATH")?.let { file(it) }
+val hasReleaseSigning = releaseKeystoreFile?.exists() == true
+
 android {
     namespace = "ph.dfaslots.app"
     compileSdk = 35
@@ -18,11 +25,25 @@ android {
         vectorDrawables { useSupportLibrary = true }
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = System.getenv("DFA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("DFA_KEY_ALIAS")
+                keyPassword = System.getenv("DFA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {

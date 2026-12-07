@@ -19,3 +19,8 @@ captures/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Signing material
+*.jks
+*.keystore
+keystore-info.txt

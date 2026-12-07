@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build debug APK
+    name: Build APKs
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -59,13 +59,37 @@ jobs:
       - name: Make the Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug --stacktrace
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.DFA_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_B64:-}" ]; then
+            echo "::warning::DFA_KEYSTORE_B64 is not configured - the release APK will be unsigned."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "DFA_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build debug and release APKs
+        env:
+          DFA_KEYSTORE_PASSWORD: ${{ secrets.DFA_KEYSTORE_PASSWORD }}
+          DFA_KEY_ALIAS: ${{ secrets.DFA_KEY_ALIAS }}
+          DFA_KEY_PASSWORD: ${{ secrets.DFA_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleDebug assembleRelease --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
         with:
           name: DFA-Slots-PH-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: DFA-Slots-PH-release
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
