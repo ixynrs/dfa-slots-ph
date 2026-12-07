@@ -13,6 +13,9 @@ schedule data the official booking site uses, highlights which offices have open
 earliest opening per office, lists bookable time slots per date, and can notify you when new slots
 appear.
 
+> **Beta download:** [v0.1.0-beta](https://github.com/ixynrs/dfa-slots-ph/releases/tag/v0.1.0-beta) -
+> `dfa-slots-ph-0.1.0-beta.apk` is the signed release build (1.8 MB); `-debug.apk` is the larger diagnostic build.
+
 <p align="center">
   <img src="docs/screenshots/01-dashboard.png" width="320" alt="DFA Slots PH dashboard showing live slot availability per office">
 </p>
@@ -86,7 +89,12 @@ Requirements: JDK 17, Android SDK 35 (build-tools 35.0.0), Gradle 8.9+.
 # Android Studio: File > Open this folder, then Run
 # CLI:
 ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk (signed, R8 minified)
 ```
+
+Release signing is read from the environment - `DFA_KEYSTORE_PATH`, `DFA_KEYSTORE_PASSWORD`,
+`DFA_KEY_ALIAS`, `DFA_KEY_PASSWORD`. CI decodes the keystore from repository secrets; with no keystore
+the release variant still builds, it just stays unsigned. No signing material is committed.
 
 minSdk 26 (Android 8.0), targetSdk 35.
 
