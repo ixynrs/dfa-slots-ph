@@ -13,6 +13,22 @@ schedule data the official booking site uses, highlights which offices have open
 earliest opening per office, lists bookable time slots per date, and can notify you when new slots
 appear.
 
+<p align="center">
+  <img src="docs/screenshots/01-dashboard.png" width="320" alt="DFA Slots PH dashboard showing live slot availability per office">
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/02-locations.png" width="240" alt="Locations tab with offices grouped by region"><br><sub>Choose offices per region, or all at once</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/03-office-slots.png" width="240" alt="Office detail with an open date expanded into time slots"><br><sub>Open dates expand into bookable times</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/04-settings.png" width="240" alt="Settings tab with engine mode, applicant count and refresh options"><br><sub>Engines, applicant count, refresh options</sub></td>
+  </tr>
+</table>
+
+Captured in Demo mode, so the dates and times above are sample data rather than live availability.
+
 ## Features
 
 - **All-DFA coverage** - 45 offices in the bundled catalog (the official *Where to Apply*
